@@ -1,11 +1,11 @@
 export type StageStatus = "complete" | "active" | "upcoming";
 
 export const dealroom = {
-  "password": "CursorCFA",
+  "password": "PostSigCFA",
   "candidate": {
     "name": "Virtual Candidate Room",
-    "roleSignal": "Cursor Financial Services GTM",
-    "roomTitle": "Julian Morris - Cursor Dealroom",
+    "roleSignal": "PostSig GTM",
+    "roomTitle": "Julian Morris - Dealroom",
     "availability": "Private interview briefing",
     "lastUpdated": "Update this date in content/dealroom.ts"
   },
@@ -40,12 +40,12 @@ export const dealroom = {
     }
   ],
   "intro": {
-    "eyebrow": "Cursor Strategic Financial Services AE",
+    "eyebrow": "PostSig GTM",
     "headline": "Julian Morris, CFA",
     "body": [
       "I am an enterprise seller with financial services expertise and credibility with experience selling into both technical and executive stakeholders, and a track record of adapting successfully across different product categories.",
       "Over the past 15+ years, I have sold front-office workflow platforms, data infrastructure, and enterprise transformation software into sophisticated buying environments spanning analysts, engineers, CIOs, COOs, and CFOs while navigating procurement and security processes within highly regulated customer organizations.",
-      "Cursor presents a unique opportunity to be part of a team with a real chance to be a leader in a new market category. I have sold to technical financial analysts and delivered ROI narratives to C-suite buyers; I was struck by Brian McCarthy's articulated GTM strategy: combining bottom-up technical motion with top-down executive alignment."
+      "I have sold to technical financial analysts and delivered ROI narratives to C-suite buyers, combining bottom-up technical motion with top-down executive alignment."
     ],
     "quickFacts": [
       {
@@ -120,7 +120,7 @@ export const dealroom = {
     "metrics": [
       {
         "label": "Deal Size Range",
-        "value": "$350K - $1M",
+        "value": "$150K - $1M",
         "detail": ""
       },
       {
@@ -177,7 +177,7 @@ export const dealroom = {
   ],
   "built": [
     {
-      "title": "Cursor onboarding e-learning course",
+      "title": "Onboarding e-learning course",
       "description": "",
       "status": "Designed with Codex",
       "link": "https://cursor-training-rust.vercel.app/"
@@ -207,25 +207,25 @@ export const dealroom = {
   ],
   "process": [
     {
-      "label": "Tara Assari Interview",
+      "label": "Chris Crownover Interview",
       "status": "complete" as StageStatus,
-      "date": "05/22",
+      "date": "06/15",
       "notes": "Initial screen completed"
     },
     {
-      "label": "Chris Carr Interview",
-      "status": "complete" as StageStatus,
-      "date": "05/29",
-      "notes": "Interview completed"
+      "label": "Hendrik Bartel Interview",
+      "status": "active" as StageStatus,
+      "date": "06/16",
+      "notes": "current stage"
     },
     {
       "label": "Team Interview",
-      "status": "active" as StageStatus,
-      "date": "06/03",
-      "notes": "Current stage"
+      "status": "upcoming" as StageStatus,
+      "date": "06/17",
+      "notes": "Placeholder"
     },
     {
-      "label": "Challenge",
+      "label": "Final Interview",
       "status": "upcoming" as StageStatus,
       "date": "",
       "notes": "Placeholder"
