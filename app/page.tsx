@@ -434,7 +434,7 @@ function Process() {
     <section id="process" className="section-shell">
       <SectionHeading
         eyebrow="Path to Closed Won"
-        copy="Deal stages for Opportunity: Julian Morris, Cursor AE"
+        copy="Deal stages for Opportunity: Julian Morris, PostSig GTM"
       />
       <div className="card p-5">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
