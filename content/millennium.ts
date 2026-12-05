@@ -4,6 +4,7 @@ export const millennium = {
   sections: [
     {
       title: "Stakeholders and outreach",
+      layout: "org-chart",
       expandable: true,
       rows: [
         ["Gideon Mann · AI Lab", "Open with the Lab brief. Ask where current agents leave repeat work and seek a platform lead to co-design the benchmark."],
