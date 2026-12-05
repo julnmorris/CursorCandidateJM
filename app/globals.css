@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .briefing-title {
+    @apply max-w-3xl text-3xl font-bold uppercase leading-tight text-white sm:text-5xl;
+    text-wrap: balance;
+  }
+
+  .briefing-option {
+    @apply min-h-36 border border-line bg-graphite px-7 py-8 text-left transition-colors hover:border-mist hover:bg-panel;
+  }
+
+  .briefing-button {
+    @apply border border-line px-5 py-2 text-xs font-semibold uppercase text-mist transition-colors hover:border-mist hover:bg-mist hover:text-ink;
+  }
+}
+
 :root {
   color-scheme: dark;
   background: #08090b;

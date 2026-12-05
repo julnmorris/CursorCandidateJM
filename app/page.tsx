@@ -20,6 +20,10 @@ import { Millennium } from "./millennium";
 
 const storageKey = "spacex-si-dealroom-unlocked";
 
+function Wordmark() {
+  return <Image src="/spacex-wordmark-white.svg" alt="SpaceX" width={160} height={20} className="h-auto w-32 sm:w-40" unoptimized />;
+}
+
 export default function Home() {
   const [unlocked, setUnlocked] = useState(false);
   const [view, setView] = useState<"menu" | "profile" | "millennium">("menu");
@@ -39,12 +43,16 @@ export default function Home() {
 
   if (view === "menu") {
     return (
-      <main className="mx-auto grid min-h-screen max-w-5xl content-center gap-4 px-5 py-12 sm:grid-cols-2">
-        <button type="button" onClick={() => navigate("profile")} className="card focus-ring p-8 text-left hover:bg-panel">
+      <main className="briefing-shell mx-auto grid min-h-screen max-w-5xl content-center gap-5 px-6 py-16 sm:grid-cols-2">
+        <div className="mb-6 sm:col-span-2">
+          <Wordmark />
+          <h1 className="briefing-title mt-10">Julian Morris&apos;s candidate briefing for SpaceX SI</h1>
+        </div>
+        <button type="button" onClick={() => navigate("profile")} className="briefing-option focus-ring">
           <span className="block text-sm uppercase text-muted">Julian Morris, CFA</span>
           <span className="mt-3 block text-2xl font-semibold">Candidate Dealroom</span>
         </button>
-        <button type="button" onClick={() => navigate("millennium")} className="card focus-ring p-8 text-left hover:bg-panel">
+        <button type="button" onClick={() => navigate("millennium")} className="briefing-option focus-ring">
           <span className="block text-sm uppercase text-muted">Millennium Management</span>
           <span className="mt-3 block text-2xl font-semibold">Prospecting Account Plan</span>
         </button>
@@ -55,8 +63,9 @@ export default function Home() {
   return (
     <>
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-ink px-6 py-5 lg:relative lg:z-[60]">
-        <Image src="https://www.spacex.com/static/images/spacex_logo_white.png" alt="SpaceX" width={160} height={22} unoptimized />
-        <button type="button" onClick={() => navigate("menu")} className="focus-ring text-sm text-mist">Back to overview</button>
+        <Wordmark />
+        <p className="max-w-sm text-sm font-medium">Julian Morris&apos;s candidate briefing for SpaceX SI</p>
+        <button type="button" onClick={() => navigate("menu")} className="briefing-button focus-ring">Back to overview</button>
       </header>
       {view === "profile" ? <Dealroom /> : <Millennium />}
     </>
@@ -86,26 +95,26 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="card w-full max-w-md p-6 sm:p-8"
+          className="briefing-shell w-full max-w-2xl px-2 py-16 sm:px-8"
         >
-          <div className="mb-8 flex items-center justify-between">
+          <Wordmark />
+          <div className="mb-10 mt-12">
             <div className="flex items-center gap-3">
               <div className="grid h-10 w-10 place-items-center rounded-[4px] border border-line bg-mist/5 text-mist">
                 <Lock size={19} />
               </div>
               <div>
                 <p className="text-xs uppercase text-muted">Private access</p>
-                <h1 className="text-xl font-medium text-white">{dealroom.candidate.roomTitle}</h1>
+                <h1 className="briefing-title mt-3">Julian Morris&apos;s candidate briefing for SpaceX SI</h1>
               </div>
             </div>
-            <ShieldCheck className="text-mist" size={22} />
           </div>
 
           <form onSubmit={submit} className="space-y-4">
             <label className="block text-sm text-muted" htmlFor="password">
               Enter the room password
             </label>
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <div className="relative flex-1">
                 <KeyRound className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" size={18} />
                 <input
@@ -116,11 +125,11 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
                     setPassword(event.target.value);
                     setError("");
                   }}
-                  className="focus-ring h-12 w-full rounded-full border border-line bg-graphite pl-10 pr-3 text-white placeholder:text-muted"
+                  className="focus-ring h-12 w-full border border-line bg-graphite pl-10 pr-3 text-white placeholder:text-muted"
                   placeholder="Password"
                 />
               </div>
-              <button className="focus-ring h-12 rounded-full bg-mist px-5 text-sm font-medium text-ink transition hover:bg-white">
+              <button className="briefing-button focus-ring h-12">
                 Unlock
               </button>
             </div>
@@ -197,7 +206,7 @@ function Intro() {
         <Image src="/julian-morris.jpg" alt="Julian Morris, CFA" width={160} height={200} className="mb-6 aspect-[4/5] rounded object-cover object-top" />
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <p className="eyebrow">{dealroom.intro.eyebrow}</p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-normal text-white sm:text-6xl">{dealroom.intro.headline}</h1>
+          <h1 className="briefing-title mt-4">{dealroom.intro.headline}</h1>
           <div className="mt-7 space-y-4 text-lg leading-8 text-muted">
             {dealroom.intro.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
