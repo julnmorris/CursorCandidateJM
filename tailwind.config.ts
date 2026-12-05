@@ -9,11 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#14120b",
-        graphite: "#1b1811",
-        panel: "#201d15",
+        ink: "#08090b",
+        graphite: "#14171b",
+        panel: "#1c2025",
         mist: "#edecec",
-        muted: "#a7a19a",
+        muted: "#aeb5be",
         line: "rgba(237, 236, 236, 0.16)",
         acid: "#edecec",
         ember: "#c8b99c",

@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: dark;
-  background: #14120b;
+  background: #08090b;
   --font-cursor: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -18,7 +18,7 @@ html {
 
 body {
   margin: 0;
-  background: #14120b;
+  background: #08090b;
   color: #edecec;
   font-weight: 400;
 }

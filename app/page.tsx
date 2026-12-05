@@ -14,11 +14,20 @@ import {
   ShieldCheck
 } from "lucide-react";
 import { dealroom, StageStatus } from "@/content/dealroom";
+import Image from "next/image";
+import { verifyPassword } from "./access";
+import { Millennium } from "./millennium";
 
-const storageKey = "cursor-candidate-dealroom-unlocked";
+const storageKey = "spacex-si-dealroom-unlocked";
 
 export default function Home() {
   const [unlocked, setUnlocked] = useState(false);
+  const [view, setView] = useState<"menu" | "profile" | "millennium">("menu");
+
+  function navigate(next: typeof view) {
+    setView(next);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
   useEffect(() => {
     setUnlocked(window.sessionStorage.getItem(storageKey) === "true");
@@ -28,16 +37,40 @@ export default function Home() {
     return <PasswordGate onUnlock={() => setUnlocked(true)} />;
   }
 
-  return <Dealroom />;
+  if (view === "menu") {
+    return (
+      <main className="mx-auto grid min-h-screen max-w-5xl content-center gap-4 px-5 py-12 sm:grid-cols-2">
+        <button type="button" onClick={() => navigate("profile")} className="card focus-ring p-8 text-left hover:bg-panel">
+          <span className="block text-sm uppercase text-muted">Julian Morris, CFA</span>
+          <span className="mt-3 block text-2xl font-semibold">Candidate Dealroom</span>
+        </button>
+        <button type="button" onClick={() => navigate("millennium")} className="card focus-ring p-8 text-left hover:bg-panel">
+          <span className="block text-sm uppercase text-muted">Millennium Management</span>
+          <span className="mt-3 block text-2xl font-semibold">Prospecting Account Plan</span>
+        </button>
+      </main>
+    );
+  }
+
+  return (
+    <>
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-ink px-6 py-5 lg:relative lg:z-[60]">
+        <Image src="https://www.spacex.com/static/images/spacex_logo_white.png" alt="SpaceX" width={160} height={22} unoptimized />
+        <button type="button" onClick={() => navigate("menu")} className="focus-ring text-sm text-mist">Back to overview</button>
+      </header>
+      {view === "profile" ? <Dealroom /> : <Millennium />}
+    </>
+  );
 }
 
 function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (password === dealroom.password) {
+    const accepted = await verifyPassword(password).catch(() => false);
+    if (accepted) {
       window.sessionStorage.setItem(storageKey, "true");
       onUnlock();
       return;
@@ -161,6 +194,7 @@ function Intro() {
   return (
     <section id="intro" className="section-shell pb-10 pt-16 lg:pb-12">
       <div className="max-w-5xl">
+        <Image src="/julian-morris.jpg" alt="Julian Morris, CFA" width={160} height={200} className="mb-6 aspect-[4/5] rounded object-cover object-top" />
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <p className="eyebrow">{dealroom.intro.eyebrow}</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-normal text-white sm:text-6xl">{dealroom.intro.headline}</h1>
@@ -434,10 +468,10 @@ function Process() {
     <section id="process" className="section-shell">
       <SectionHeading
         eyebrow="Path to Closed Won"
-        copy="Deal stages for Opportunity: Julian Morris, PostSig GTM"
+        copy="Current stage: Final Interview"
       />
       <div className="card p-5">
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {dealroom.process.map((stage, index) => (
             <StageCard key={stage.label} stage={stage} index={index} />
           ))}

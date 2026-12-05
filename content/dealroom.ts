@@ -1,11 +1,10 @@
 export type StageStatus = "complete" | "active" | "upcoming";
 
 export const dealroom = {
-  "password": "PostSigCFA",
   "candidate": {
     "name": "Virtual Candidate Room",
-    "roleSignal": "PostSig GTM",
-    "roomTitle": "Julian Morris - Dealroom",
+    "roleSignal": "SpaceX SI | Financial Services GTM",
+    "roomTitle": "Julian Morris | SpaceX SI Candidate Briefing",
     "availability": "Private interview briefing",
     "lastUpdated": "Update this date in content/dealroom.ts"
   },
@@ -40,12 +39,12 @@ export const dealroom = {
     }
   ],
   "intro": {
-    "eyebrow": "PostSig GTM",
+    "eyebrow": "SpaceX SI | Financial Services GTM",
     "headline": "Julian Morris, CFA",
     "body": [
       "I am an enterprise seller with financial services expertise and credibility with experience selling into both technical and executive stakeholders, and a track record of adapting successfully across different product categories.",
       "Over the past 15+ years, I have sold front-office workflow platforms, data infrastructure, and enterprise transformation software into sophisticated buying environments spanning analysts, engineers, CIOs, COOs, and CFOs while navigating procurement and security processes within highly regulated customer organizations.",
-      "I have sold to technical financial analysts and delivered ROI narratives to C-suite buyers, combining bottom-up technical motion with top-down executive alignment."
+      "Cursor represents a rare convergence of category-defining product innovation and company-building momentum where leadership has articulated a convincing GTM motion through a combination of bottom-up engineering enthusiasm and top-down enterprise trust, governance, and ROI alignment."
     ],
     "quickFacts": [
       {
@@ -67,11 +66,11 @@ export const dealroom = {
       "employer": "TRG Screen",
       "role": "Enterprise Account Executive",
       "dates": "OCT 2024 - Present",
-      "description": "Leading complex enterprise SaaS transformation sales into regulated financial institutions involving technical, operational, and executive stakeholders. I manage a book of existing customers (20%) and hunt proactively for new logos (80%). I own the sales life cycle from outbound prospecting to deal close and account ownership.",
+      "description": "Lead complex enterprise SaaS transformation sales into regulated financial institutions involving technical, operational, and executive stakeholders. I manage a book of existing customers (20%) and hunt proactively for new logos (80%). I own the sales life cycle from outbound prospecting to deal close and account ownership.",
       "achievements": [
         "Self-sourced new pipeline of $5M across 17 new opportunities within 6 months.",
         "Applied disciplined methodologies (MEDDPICC and Value Selling) to manage complex deals through procurement, info sec, multi-stakeholder committees and economic buyer objectives.",
-        "Top new logo sales rep for 2025 at 172% of quota."
+        "Top US new logo sales rep for 2025 at 172% of quota."
       ],
       "lessons": "Enterprise platform sales are won by aligning technical feasibility, operational execution, governance, and economic value. This requires the ability to execute a bottom-up and top-down approach simultaneously.",
       "relevance": "Closest analogue to Cursor enterprise selling: technical stakeholder trust, executive ROI justification, procurement/security navigation, and complex organizational change."
@@ -93,7 +92,7 @@ export const dealroom = {
       "employer": "LSEG",
       "role": "Account Executive",
       "dates": "FEB 2017 - JUL 2021",
-      "description": "My focus was multi-product enterprise selling across workflow, data infrastructure, and compliance technology against stronger incumbents. My international journey took me from leading buyside sales initiatives in the Middle East to new logo deals on the US East coast.",
+      "description": "Expanded into multi-product enterprise selling across workflow, data infrastructure, and compliance technology against stronger incumbents. My international journey took me from leading buyside sales initiatives in the Middle East to closing landmark deals on the US East coast.",
       "achievements": [
         "Spearheaded competitive displacements (over $3M) of stronger incumbents on workflows at tier 1 institutions (e.g. State Street, Fidelity, Goldman Sachs).",
         "Sold across multiple product categories including desktop workflow (Eikon), market data feeds (DataScope Select), and KYC/compliance solutions (World Check) requiring fast learning and demonstrated credibility.",
@@ -120,7 +119,7 @@ export const dealroom = {
     "metrics": [
       {
         "label": "Deal Size Range",
-        "value": "$150K - $1M",
+        "value": "$350K - $1M",
         "detail": ""
       },
       {
@@ -164,7 +163,7 @@ export const dealroom = {
   "caseStudies": [
     {
       "title": "Tier 1 investment bank",
-      "problem": "I inherited a stalled enterprise opportunity inside a global bank, where a highly regulated buying process across market data, InfoSec, procurement, and legal threatened to kill momentum.",
+      "problem": "I inherited a stalled enterprise opportunity inside RBC, where a highly regulated buying process across market data, InfoSec, procurement, and legal threatened to kill momentum.",
       "strategy": "Quantified the cost of delay, aligned business stakeholders, and secured executive (COO) sponsorship to escalate pressure on internal blockers.",
       "result": "Reopened momentum and advanced the deal through MSA and approval barriers."
     },
@@ -177,7 +176,7 @@ export const dealroom = {
   ],
   "built": [
     {
-      "title": "Onboarding e-learning course",
+      "title": "Cursor onboarding e-learning course",
       "description": "",
       "status": "Designed with Codex",
       "link": "https://cursor-training-rust.vercel.app/"
@@ -207,34 +206,28 @@ export const dealroom = {
   ],
   "process": [
     {
-      "label": "Chris Crownover Interview",
+      "label": "Initial Screen",
       "status": "complete" as StageStatus,
-      "date": "06/15",
-      "notes": "Initial screen completed"
+      "date": "",
+      "notes": "Initial screen completed."
     },
     {
-      "label": "Hendrik Bartel Interview",
-      "status": "active" as StageStatus,
-      "date": "06/16",
-      "notes": "current stage"
+      "label": "Chris Carr Meeting",
+      "status": "complete" as StageStatus,
+      "date": "",
+      "notes": "Completed."
     },
     {
-      "label": "Team Interview",
-      "status": "upcoming" as StageStatus,
-      "date": "06/17",
-      "notes": "Placeholder"
+      "label": "Scott Blank Meeting",
+      "status": "complete" as StageStatus,
+      "date": "",
+      "notes": "Completed."
     },
     {
       "label": "Final Interview",
-      "status": "upcoming" as StageStatus,
+      "status": "active" as StageStatus,
       "date": "",
-      "notes": "Placeholder"
-    },
-    {
-      "label": "Offer",
-      "status": "upcoming" as StageStatus,
-      "date": "",
-      "notes": "Final stage"
+      "notes": "Current stage."
     }
   ]
 };

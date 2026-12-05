@@ -3,8 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Julian Morris - Cursor Dealroom",
-  description: "Private candidate dealroom for Julian Morris's Cursor interview process."
+  title: "Julian Morris | SpaceX SI Candidate Briefing",
+  description: "Candidate profile and Millennium Management prospecting account plan."
 };
 
 export default function RootLayout({
