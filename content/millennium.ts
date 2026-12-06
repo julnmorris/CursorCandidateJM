@@ -1,5 +1,19 @@
 export const millennium = {
-  thesis: "Propose a controlled comparison of Grok Build and Claude Code on one repeatable engineering workflow. Use the AI Lab as a discovery route and earn a second team only if the results justify it.",
+  thesis: "My proposed entry for SpaceX SI is a controlled comparison of Grok Build and Claude Code on one recurring shared-services engineering workflow. If it meaningfully reduces delivery effort while meeting quality, cost, and security requirements, use the evidence to earn a paid second-team deployment.",
+  routes: [
+    ["AI Lab / Gideon Mann", "The Lab evaluates emerging technology. Ask where existing coding agents still leave repeat work.", "Request a short discovery meeting and an introduction to a platform or repository owner.", "If the Lab cannot sponsor discovery, pursue Shared Services in parallel."],
+    ["Shared Services / Sanket Kumar", "Shared engineering work offers a repeatable comparison against current practice. Open this thread in parallel.", "Ask for one team, one repository owner, and one recurring backlog task.", "If no team volunteers, ask the AI Lab to identify a candidate workflow."],
+    ["Infrastructure / Rob Newton", "Engage as scope takes shape, or sooner if security is the obstacle.", "Request a feasibility review and introductions to platform and security approvers.", "If approval slips, run a synthetic demo and reschedule the customer pilot."]
+  ],
+  swimlane: [
+    ["Weeks 1–2", "Identify the workflow, team, and repository owner.", "Name approvers and start vendor intake.", "Confirm sponsor and budget ownership.", "AE + Field Engineering: named repo owner, recurring ticket category, and named security contact."],
+    ["Weeks 3–4", "Agree the Claude Code baseline, matched tickets, and acceptance rubric.", "Review SSO/SCIM, auditability, model permissions, data handling, and deployment scope.", "Agree decision criteria and schedule the readout.", "Field Engineering + customer approvers: signed-off scope, baseline, and documented approval before repo access."],
+    ["Weeks 5–8", "Run the comparison on approved work and capture accepted changes and reviewer effort.", "Verify policy adherence and record exceptions.", "Confirm funding path and map procurement and legal requirements.", "Field Engineering: comparable scorecard data and evidence of control compliance."],
+    ["Weeks 9–12", "Present results, limitations, and repeatability by workflow.", "Review exceptions and approval scope for a second team.", "Seek a funded next step and update the forecast.", "AE + sponsor: decision against agreed criteria, named funding owner, and documented next commitment."]
+  ],
+  workflow: ["Dependency-update ticket", "Proposed code and regression tests", "CI checks", "Human review"],
+  metrics: ["Median engineer + reviewer minutes per accepted change", "First-pass acceptance and rework", "Regressions", "Incremental cost per accepted change"],
+  controls: ["SSO/SCIM and deprovisioning", "Audit evidence and access", "Allowed models and permissions", "Code and prompt handling, including retention"],
   firstAsk: "Ask Gideon Mann and a shared-services lead for 25 minutes. Leave with one named repository owner and one concrete backlog category.",
   sections: [
     {
@@ -25,9 +39,9 @@ export const millennium = {
       ]
     },
     {
-      title: "Path to enterprise",
+      title: "Proposed expansion map",
       rows: [
-        ["Month 3 · First decision", "Review results with the champion and decision owner. Advance with an approved deployment, measurable benefit, and a credible funding path."],
+        ["Month 3 · Paid adoption decision", "Decide whether the first workflow merits paid adoption using the scorecard, security approval, and a named funding owner."],
         ["Month 6 · Paid second team", "Repeat the workflow under a second owner and validate observed usage, cost, and procurement. Keep the original scope if benefits fail to replicate."],
         ["Month 12 · Enterprise decision", "Present a central agreement with staged enrollment, operational ownership, and a usage budget. Possible outcomes include approval, narrower paid deployment, or closure."]
       ]

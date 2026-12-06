@@ -68,7 +68,7 @@ export const dealroom = {
       "dates": "OCT 2024 - Present",
       "description": "Lead complex enterprise SaaS transformation sales into regulated financial institutions involving technical, operational, and executive stakeholders. I manage a book of existing customers (20%) and hunt proactively for new logos (80%). I own the sales life cycle from outbound prospecting to deal close and account ownership.",
       "achievements": [
-        "Self-sourced new pipeline of $5M across 17 new opportunities within 6 months.",
+        "Self-sourced more than $3M in pipeline across 27 opportunities in six months.",
         "Applied disciplined methodologies (MEDDPICC and Value Selling) to manage complex deals through procurement, info sec, multi-stakeholder committees and economic buyer objectives.",
         "Top US new logo sales rep for 2025 at 172% of quota."
       ],
