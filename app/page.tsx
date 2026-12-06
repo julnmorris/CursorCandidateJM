@@ -67,7 +67,7 @@ export default function Home() {
         <p className="max-w-sm text-sm font-medium">Julian Morris&apos;s candidate briefing for SpaceX SI</p>
         <button type="button" onClick={() => navigate("menu")} className="briefing-button focus-ring">Back to overview</button>
       </header>
-      {view === "profile" ? <Dealroom /> : <Millennium />}
+      {view === "profile" ? <Dealroom onPlan={() => navigate("millennium")} /> : <Millennium />}
     </>
   );
 }
@@ -143,13 +143,13 @@ function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
   );
 }
 
-function Dealroom() {
+function Dealroom({ onPlan }: { onPlan: () => void }) {
   return (
     <main className="min-h-screen bg-ink text-mist">
       <div className="noise" />
       <SideNav />
       <div className="lg:pl-72">
-        <Intro />
+        <Intro onPlan={onPlan} />
         <Timeline />
         <Performance />
         <CaseStudies />
@@ -199,7 +199,7 @@ function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title?: str
   );
 }
 
-function Intro() {
+function Intro({ onPlan }: { onPlan: () => void }) {
   return (
     <section id="intro" className="section-shell pb-10 pt-16 lg:pb-12">
       <div className="max-w-5xl">
@@ -207,11 +207,41 @@ function Intro() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <p className="eyebrow">{dealroom.intro.eyebrow}</p>
           <h1 className="briefing-title mt-4">{dealroom.intro.headline}</h1>
-          <div className="mt-7 space-y-4 text-lg leading-8 text-muted">
-            {dealroom.intro.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+          <p className="mt-3 text-xl text-mist">Enterprise sales across financial services and AI</p>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">I&apos;ve spent 15+ years selling financial data, analytics, and enterprise software. At TRG Screen, I sold to hedge funds and other investment firms, generated more than $3M in self-sourced pipeline in six months, and finished 2025 at 172% of quota. At Tetrix, I work with institutional investors on applying AI to private-markets workflows.</p>
+          <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+            {[
+              ["172% of $1M quota", "TRG Screen, 2025"],
+              ["$3M+ self-sourced pipeline", "27 opportunities in six months"],
+              ["4× or higher pipeline coverage", "TRG Screen"],
+              ["Land and expand", "Across investment teams at Bloomberg"]
+            ].map(([label, detail]) => (
+              <li key={label} className="card p-4"><strong>{label}</strong><p className="mt-1 text-sm text-muted">{detail}</p></li>
+            ))}
+          </ul>
+          <button type="button" className="briefing-button focus-ring mt-5" onClick={onPlan}>View the Millennium account plan</button>
+          <h2 className="mt-10 text-2xl font-bold">How I expanded at Bloomberg</h2>
+          <ol className="mt-4 grid gap-4 md:grid-cols-3">
+            {[
+              ["Equity research", "Start with one analyst research workflow. Demonstrated value earns an introduction to portfolio managers."],
+              ["Portfolio management", "Connect the research to portfolio decisions. Relevance to those decisions earns a conversation with traders."],
+              ["Trading", "Address the desk’s execution needs. Adoption across the teams gives sponsors a reason to broaden access."]
+            ].map(([label, detail], index) => (
+              <li key={label} className="border-t border-line pt-3"><strong>{index + 1}. {label}</strong><p className="mt-1 text-sm leading-6 text-muted">{detail}</p></li>
+            ))}
+          </ol>
+          <p className="mt-4 text-muted">I would apply the same motion at Millennium: prove value with one engineering team, earn adoption with a second, then build the case for an enterprise agreement.</p>
+          <h2 className="mt-10 text-2xl font-bold">Sales proof</h2>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {[
+              ["Built pipeline from scratch at TRG Screen", "Covered hedge funds and other buy-side firms, self-sourced $3M+ across 27 opportunities, and built ROI cases around efficiency, governance, and compliance."],
+              ["Displaced an incumbent at Thomson Reuters", "Won the region’s first portfolio analytics displacement of Bloomberg. That experience taught me to anchor a replacement around a specific buyer workflow and give the buyer a reason to switch."],
+              ["Sold and implemented at Bloomberg", "Led the sale and implementation of Ghana’s bond-trading platform, coordinating with regulators, the exchange, the central bank, and participating banks."]
+            ].map(([label, detail]) => (
+              <article key={label} className="card p-4"><h3 className="font-semibold">{label}</h3><p className="mt-2 text-sm leading-6 text-muted">{detail}</p></article>
             ))}
           </div>
+          <p className="mt-4 text-sm text-muted">Sources: Julian Morris’s résumé and supplied TRG Screen performance figures. <a className="underline" href="#timeline">Full career history</a></p>
         </motion.div>
       </div>
     </section>
