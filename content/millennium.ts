@@ -5,11 +5,10 @@ export const millennium = {
     ["Shared Services / Sanket Kumar", "Shared engineering work offers a repeatable comparison against current practice. Open this thread in parallel.", "Ask for one team, one repository owner, and one recurring backlog task.", "If no team volunteers, ask the AI Lab to identify a candidate workflow."],
     ["Infrastructure / Rob Newton", "Engage as scope takes shape, or sooner if security is the obstacle.", "Request a feasibility review and introductions to platform and security approvers.", "If approval slips, run a synthetic demo and reschedule the customer pilot."]
   ],
-  swimlane: [
-    ["Weeks 1–2", "Identify the workflow, team, and repository owner.", "Name approvers and start vendor intake.", "Confirm sponsor and budget ownership.", "Workflow and repository owner identified."],
-    ["Weeks 3–4", "Agree the Claude Code baseline, matched tickets, and acceptance rubric.", "Review SSO/SCIM, auditability, model permissions, data handling, and deployment scope.", "Agree decision criteria and schedule the readout.", "Pilot scope and security approval confirmed."],
-    ["Weeks 5–8", "Run the comparison on approved work and capture accepted changes and reviewer effort.", "Verify policy adherence and record exceptions.", "Confirm funding path and map procurement and legal requirements.", "Comparison completed and results recorded."],
-    ["Weeks 9–12", "Present results, limitations, and repeatability by workflow.", "Review exceptions and approval scope for a second team.", "Seek a funded next step and update the forecast.", "Decision made on a funded next step."]
+  firstNinetyDays: [
+    ["Month 1 · Qualify the opportunity", "Work the AI and Shared Services threads in parallel to identify a recurring engineering task worth comparing against Claude Code.", "Agree on one workflow and name its engineering owner."],
+    ["Month 2 · Agree the evaluation", "Align the engineering owner, Field Engineering, and the relevant approvers on the benchmark, success criteria, and deployment scope.", "Decide whether the evaluation is ready to begin."],
+    ["Month 3 · Make the next decision", "If the evaluation is complete, review the results with the sponsor. Decide whether to pursue a paid next phase, refine the test, or stop.", "Agree on the next step and who owns it."]
   ],
   workflow: ["Dependency-update ticket", "Proposed code and regression tests", "CI checks", "Human review"],
   metrics: ["Median engineer + reviewer minutes per accepted change", "First-pass acceptance and rework", "Regressions", "Incremental cost per accepted change"],
