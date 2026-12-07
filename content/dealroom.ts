@@ -63,9 +63,19 @@ export const dealroom = {
   },
   "timeline": [
     {
+      "employer": "Tetrix",
+      "role": "GTM",
+      "dates": "SEP 2026 - Present",
+      "description": "Tetrix is an AI-native start up where I focus on new business sales to institutional investors in private markets addressing their pain points in GP document collection, fund data extraction and portfolio analytics.",
+      "achievements": [
+        "Generated $750k in qualified pipeline through outbound to public pensions, outsourced CIOs and foundations. Includes construction of a prospecting signal scanner using agentic workflows.",
+        "Created a private markets training course for non-financial colleagues, built with Claude Code requiring 12 weeks, assigned reading, capstone project and an 80% pass score"
+      ]
+    },
+    {
       "employer": "TRG Screen",
       "role": "Enterprise Account Executive",
-      "dates": "OCT 2024 - Present",
+      "dates": "OCT 2024 - AUG 2026",
       "description": "Lead complex enterprise SaaS transformation sales into regulated financial institutions involving technical, operational, and executive stakeholders. I manage a book of existing customers (20%) and hunt proactively for new logos (80%). I own the sales life cycle from outbound prospecting to deal close and account ownership.",
       "achievements": [
         "Self-sourced more than $3M in pipeline across 27 opportunities in six months.",
@@ -79,9 +89,9 @@ export const dealroom = {
       "employer": "SB Media",
       "role": "Founding Account Executive",
       "dates": "AUG 2021 - SEP 2024",
-      "description": "Joined early-stage startup to build GTM in an entirely new industry, selling an unproven product.",
+      "description": "Joined early-stage startup to build GTM in an entirely new industry, selling an unproven product: social media sponsorship packages to marketing teams of tier 1 automotive companies",
       "achievements": [
-        "Joined as approximately the 13th employee in a startup environment requiring broad ownership beyond traditional sales.",
+        "Joined as the 13th employee in a startup environment requiring broad ownership beyond traditional sales.",
         "Successfully sold into entirely unfamiliar buyer personas including CMOs and senior marketing stakeholders, resulting in over $5M in outbound revenue booked.",
         "Helped shape early commercial motion around a product (social advertising) without established market proof points, built to a team of 5."
       ],
@@ -163,7 +173,7 @@ export const dealroom = {
   "caseStudies": [
     {
       "title": "Tier 1 investment bank",
-      "problem": "I inherited a stalled enterprise opportunity inside RBC, where a highly regulated buying process across market data, InfoSec, procurement, and legal threatened to kill momentum.",
+      "problem": "I inherited a stalled enterprise opportunity inside a top tier Canadian global bank, where a highly regulated buying process across market data, InfoSec, procurement, and legal threatened to kill momentum.",
       "strategy": "Quantified the cost of delay, aligned business stakeholders, and secured executive (COO) sponsorship to escalate pressure on internal blockers.",
       "result": "Reopened momentum and advanced the deal through MSA and approval barriers."
     },
