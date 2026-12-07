@@ -213,7 +213,7 @@ function Intro({ onPlan }: { onPlan: () => void }) {
             </div>
           </div>
           <div className="mt-5 max-w-3xl space-y-4 text-lg leading-8 text-muted">
-            <p>Julian Morris has spent <strong className="text-mist">15+ years</strong> selling financial data, analytics, and enterprise software. He has lived and worked across Europe, the Middle East, and the United States. He began his career in London before moving to Dubai with Bloomberg, where he worked with investment professionals and earned his CFA charter in his mid-twenties.</p>
+            <p>Julian Morris has spent <strong className="text-mist">15+ years</strong> selling financial data, analytics, and enterprise software. He has lived and worked across Europe, the Middle East, and the United States. He began his career in London before moving to Dubai with Bloomberg, where he worked with investment professionals and earned his CFA charter.</p>
             <p>After moving to the United States, Julian continued working with investment firms. At TRG Screen, he sold to hedge funds and other institutional investors, generating <strong className="text-mist">$3M+ in self-sourced pipeline across 27 opportunities in six months</strong> and maintaining <strong className="text-mist">4× or higher pipeline coverage</strong>. He finished 2025 at <strong className="text-mist">172% of his $1M quota</strong>.</p>
             <p>Julian now focuses on new business at Tetrix, helping institutional investors apply AI to private-markets workflows. He lives in the Boston area with his family.</p>
           </div>
