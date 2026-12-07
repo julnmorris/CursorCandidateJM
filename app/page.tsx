@@ -203,11 +203,15 @@ function Intro({ onPlan }: { onPlan: () => void }) {
   return (
     <section id="intro" className="section-shell pb-10 pt-16 lg:pb-12">
       <div className="max-w-5xl">
-        <Image src="/julian-morris.jpg" alt="Julian Morris, CFA" width={160} height={200} className="mb-6 aspect-[4/5] rounded object-cover object-top" />
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <p className="eyebrow">{dealroom.intro.eyebrow}</p>
-          <h1 className="briefing-title mt-4">{dealroom.intro.headline}</h1>
-          <p className="mt-3 text-xl text-mist">Enterprise sales across financial services and AI</p>
+          <div className="flex items-center gap-4 sm:gap-7">
+            <Image src="/julian-morris.jpg" alt="Julian Morris, CFA" width={160} height={200} className="aspect-[4/5] h-auto w-20 shrink-0 rounded object-cover object-top sm:w-32" />
+            <div className="min-w-0">
+              <p className="eyebrow">{dealroom.intro.eyebrow}</p>
+              <h1 className="briefing-title mt-2">{dealroom.intro.headline}</h1>
+              <p className="mt-2 text-sm text-mist sm:text-xl">Enterprise sales across financial services and AI</p>
+            </div>
+          </div>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">I&apos;ve spent 15+ years selling financial data, analytics, and enterprise software. At TRG Screen, I sold to hedge funds and other investment firms, generated more than $3M in self-sourced pipeline in six months, and finished 2025 at 172% of quota. At Tetrix, I work with institutional investors on applying AI to private-markets workflows.</p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {[
@@ -485,10 +489,6 @@ function References() {
               <div>
                 <dt className="text-white">Reference for</dt>
                 <dd className="mt-1 leading-6 text-muted">{reference.employer}</dd>
-              </div>
-              <div>
-                <dt className="text-white">Current job title</dt>
-                <dd className="mt-1 leading-6 text-muted">{reference.title}</dd>
               </div>
               <div>
                 <dt className="text-white">Relationship</dt>

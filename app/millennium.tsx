@@ -1,4 +1,5 @@
 import { millennium } from "@/content/millennium";
+import Image from "next/image";
 
 function StakeholderChart({ rows }: { rows: string[][] }) {
   const executive = rows.find(([label]) => label.endsWith(" · CIO"));
@@ -35,11 +36,14 @@ function StakeholderChart({ rows }: { rows: string[][] }) {
 }
 
 export function Millennium() {
+  const stakeholders = millennium.sections.find((section) => section.layout === "org-chart");
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16 sm:px-10 sm:py-24">
-      <p className="eyebrow">Prospecting account plan · Prepared for Chris Carr</p>
+    <main className="relative isolate mx-auto max-w-5xl px-6 py-16 sm:px-10 sm:py-24">
+      <div className="noise -z-10" aria-hidden="true" />
+      <Image src="/millennium-wordmark.png" alt="Millennium" width={274} height={73} className="mb-5 h-auto w-36 object-contain sm:w-44" unoptimized />
+      <p className="eyebrow">Prospecting account plan</p>
       <h1 className="briefing-title mt-4">Millennium Management</h1>
-      <p className="mt-5 text-sm text-muted">Interview case study. All proposed contact, approvals, usage, and deal outcomes are hypothetical.</p>
+      <p className="mt-5 text-sm text-muted">Interview case study.</p>
       <p className="mt-4 leading-7"><strong>Public context.</strong> Millennium uses Claude Code broadly and has an AI Lab that evaluates emerging technology. <a className="underline" href="https://www.mlp.com/life-at-millennium/millennium-and-anthropic-to-co-develop-ai-powered-digital-risk-analyst/">Millennium announcement</a></p>
       <p className="mt-5 max-w-3xl text-lg leading-8 text-mist"><strong>Account hypothesis.</strong> {millennium.thesis}</p>
       <p className="mt-4 max-w-3xl leading-7 text-muted">{millennium.firstAsk}</p>
@@ -50,6 +54,12 @@ export function Millennium() {
         <h2 className="text-lg font-bold">Hypothesis / pre-discovery</h2>
         <p className="mt-2 text-muted"><strong>Next commitment:</strong> a named repository owner and one recurring backlog category. <strong>Biggest risk:</strong> no meaningful gap versus the incumbent within Millennium’s approved controls and cost ceiling.</p>
       </section>
+      {stakeholders && (
+        <section id="stakeholders" className="mt-12 scroll-mt-6 border-t border-line pt-8">
+          <h2 className="mb-4 text-2xl font-bold uppercase">{stakeholders.title}</h2>
+          <StakeholderChart rows={stakeholders.rows} />
+        </section>
+      )}
       <section className="mt-12">
         <h2 className="text-2xl font-bold uppercase">Three routes into the account</h2>
         <p className="mt-3 text-muted">First, confirm account ownership and existing Cursor or Grok Build activity internally. Use direct outbound to the relevant lead, or request a warm introduction where an internal teammate has a real relationship.</p>
@@ -103,10 +113,10 @@ export function Millennium() {
         </dl>
         <p className="mt-5 text-sm leading-6 text-muted"><strong>Illustrative Product feedback.</strong> If security requires per-user audit exports, document the requested fields in the review checklist and reproduce any missing events with a synthetic sample. Keep the customer pilot on hold if reviewers require that control for approval.</p>
       </section>
-      {millennium.sections.filter((section) => section.title !== "90-day evaluation").map((section) => (
-        <section key={section.title} id={section.layout === "org-chart" ? "stakeholders" : undefined} className="mt-14 scroll-mt-6 border-t border-line pt-8">
+      {millennium.sections.filter((section) => section.title !== "90-day evaluation" && section.layout !== "org-chart").map((section) => (
+        <section key={section.title} className="mt-14 scroll-mt-6 border-t border-line pt-8">
           <h2 className="mb-4 text-2xl font-bold uppercase">{section.title}</h2>
-          {section.layout === "org-chart" ? <StakeholderChart rows={section.rows} /> : section.rows.map(([label, copy]) => section.expandable ? (
+          {section.rows.map(([label, copy]) => section.expandable ? (
             <details key={label} className="border-b border-line py-3">
               <summary className="focus-ring cursor-pointer font-medium">{label}</summary>
               <p className="mt-2 leading-7 text-muted">{copy}</p>

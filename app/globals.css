@@ -4,7 +4,7 @@
 
 @layer components {
   .briefing-title {
-    @apply max-w-3xl text-3xl font-bold uppercase leading-tight text-white sm:text-5xl;
+    @apply max-w-3xl text-3xl font-medium leading-tight text-white sm:text-5xl;
     text-wrap: balance;
   }
 
@@ -19,8 +19,8 @@
 
 :root {
   color-scheme: dark;
-  background: #08090b;
-  --font-cursor: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #101115;
+  --font-briefing: "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
@@ -33,7 +33,7 @@ html {
 
 body {
   margin: 0;
-  background: #08090b;
+  background: #101115;
   color: #edecec;
   font-weight: 400;
 }
@@ -46,10 +46,11 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.04;
-  background-image: linear-gradient(rgba(237,236,236,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(237,236,236,.18) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  opacity: 0.22;
+  background-image: radial-gradient(circle, #4266de 1px, transparent 1.5px), radial-gradient(circle, #b7424b 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  mask-image: linear-gradient(165deg, transparent 8%, black 32%, transparent 63%);
 }
 
 .section-shell {
@@ -57,7 +58,7 @@ body {
 }
 
 .eyebrow {
-  @apply text-base uppercase text-muted;
+  @apply text-sm font-medium text-muted;
   letter-spacing: 0;
 }
 
