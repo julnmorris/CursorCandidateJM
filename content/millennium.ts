@@ -6,10 +6,10 @@ export const millennium = {
     ["Infrastructure / Rob Newton", "Engage as scope takes shape, or sooner if security is the obstacle.", "Request a feasibility review and introductions to platform and security approvers.", "If approval slips, run a synthetic demo and reschedule the customer pilot."]
   ],
   swimlane: [
-    ["Weeks 1–2", "Identify the workflow, team, and repository owner.", "Name approvers and start vendor intake.", "Confirm sponsor and budget ownership.", "AE + Field Engineering: named repo owner, recurring ticket category, and named security contact."],
-    ["Weeks 3–4", "Agree the Claude Code baseline, matched tickets, and acceptance rubric.", "Review SSO/SCIM, auditability, model permissions, data handling, and deployment scope.", "Agree decision criteria and schedule the readout.", "Field Engineering + customer approvers: signed-off scope, baseline, and documented approval before repo access."],
-    ["Weeks 5–8", "Run the comparison on approved work and capture accepted changes and reviewer effort.", "Verify policy adherence and record exceptions.", "Confirm funding path and map procurement and legal requirements.", "Field Engineering: comparable scorecard data and evidence of control compliance."],
-    ["Weeks 9–12", "Present results, limitations, and repeatability by workflow.", "Review exceptions and approval scope for a second team.", "Seek a funded next step and update the forecast.", "AE + sponsor: decision against agreed criteria, named funding owner, and documented next commitment."]
+    ["Weeks 1–2", "Identify the workflow, team, and repository owner.", "Name approvers and start vendor intake.", "Confirm sponsor and budget ownership.", "Workflow and repository owner identified."],
+    ["Weeks 3–4", "Agree the Claude Code baseline, matched tickets, and acceptance rubric.", "Review SSO/SCIM, auditability, model permissions, data handling, and deployment scope.", "Agree decision criteria and schedule the readout.", "Pilot scope and security approval confirmed."],
+    ["Weeks 5–8", "Run the comparison on approved work and capture accepted changes and reviewer effort.", "Verify policy adherence and record exceptions.", "Confirm funding path and map procurement and legal requirements.", "Comparison completed and results recorded."],
+    ["Weeks 9–12", "Present results, limitations, and repeatability by workflow.", "Review exceptions and approval scope for a second team.", "Seek a funded next step and update the forecast.", "Decision made on a funded next step."]
   ],
   workflow: ["Dependency-update ticket", "Proposed code and regression tests", "CI checks", "Human review"],
   metrics: ["Median engineer + reviewer minutes per accepted change", "First-pass acceptance and rework", "Regressions", "Incremental cost per accepted change"],
