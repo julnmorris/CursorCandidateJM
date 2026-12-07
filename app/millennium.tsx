@@ -44,20 +44,21 @@ export function Millennium() {
         <a className="focus-ring mt-3 inline-block text-sm leading-6 underline" href="#pilot-decision">As the workflow takes shape, bring in Rob Newton for a deployment feasibility review. If deployment feasibility is already blocking discovery, bring him in earlier.</a>
       </section>
       <section id="evaluation" className="mt-12 scroll-mt-6">
-        <h2 className="text-2xl font-bold uppercase">Proposed 90-day evaluation</h2>
-        <ol className="mt-5 space-y-3">
-          {millennium.swimlane.map(([period, engineering, security, commercial, milestone]) => (
-            <li key={period} className="card p-4 sm:p-5">
+        <h2 className="text-2xl font-bold">Proposed first 90 days</h2>
+        <ol className="mt-5 grid gap-3 md:grid-cols-3">
+          {millennium.firstNinetyDays.map(([period, focus, milestone]) => (
+            <li key={period} className="card flex flex-col p-4 sm:p-5">
               <h3 className="font-bold">{period}</h3>
-              <div className="mt-3 grid gap-3 md:grid-cols-3">
-                {[["Engineering", engineering], ["Security and vendor risk", security], ["Commercial", commercial]].map(([track, copy]) => (
-                  <div key={track} className="border-t border-line pt-2 text-sm leading-6"><strong>{track}</strong><p className="text-muted">{copy}</p></div>
-                ))}
-              </div>
-              <p className="mt-3 border-t border-line pt-2 text-sm"><strong>Milestone.</strong> {milestone}</p>
+              <p className="mb-4 mt-2 text-sm leading-6 text-muted">{focus}</p>
+              <p className="mt-auto border-t border-line pt-3 text-sm leading-6"><strong>Milestone:</strong> {milestone}</p>
             </li>
           ))}
         </ol>
+        <p className="mt-3 text-sm text-muted">The month-three decision is a target, subject to approvals and evaluation evidence.</p>
+        <div className="mt-3 flex flex-wrap gap-4 text-sm">
+          <a className="focus-ring underline" href="#stakeholders">Stakeholder map</a>
+          <a className="focus-ring underline" href="#scorecard">Evaluation scorecard</a>
+        </div>
       </section>
       <section id="scorecard" className="mt-12 scroll-mt-6">
         <h2 className="text-2xl font-bold uppercase">Workflow and scorecard</h2>
