@@ -1,42 +1,9 @@
 import { millennium } from "@/content/millennium";
 import Image from "next/image";
+import { StakeholderMap } from "./stakeholder-map";
 
-function StakeholderChart({ rows }: { rows: string[][] }) {
-  const executive = rows.find(([label]) => label.endsWith(" · CIO"));
-  const leads = rows.filter((row) => row !== executive);
-
-  function node([label, copy]: string[]) {
-    const [name, role] = label.split(" · ");
-    return (
-    <details key={label} id={name.toLowerCase().replaceAll(" ", "-")} className="h-fit scroll-mt-6 border border-line bg-graphite">
-        <summary className="focus-ring cursor-pointer px-4 py-3 hover:bg-panel">
-          <span className="font-semibold">{name}</span>
-          <span className="mt-1 block text-sm text-muted">{role}</span>
-        </summary>
-        <p className="border-t border-line px-4 py-3 text-sm leading-6 text-muted">{copy}</p>
-      </details>
-    );
-  }
-
-  return (
-    <div>
-      <p className="mb-6 text-sm text-muted">Stakeholder map for outreach. Direct reporting lines are unconfirmed.</p>
-      {executive && (
-        <div className="mb-6 max-w-sm sm:mx-auto">
-          <p className="mb-2 text-xs uppercase text-muted sm:text-center">Executive alignment</p>
-          {node(executive)}
-        </div>
-      )}
-      <div className="border-t border-line pt-5">
-        <p className="mb-3 text-xs uppercase text-muted">Functional leads</p>
-        <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">{leads.map(node)}</div>
-      </div>
-    </div>
-  );
-}
 
 export function Millennium() {
-  const stakeholders = millennium.sections.find((section) => section.layout === "org-chart");
   return (
     <main className="relative isolate mx-auto max-w-5xl px-6 py-16 sm:px-10 sm:py-24">
       <div className="noise -z-10" aria-hidden="true" />
@@ -48,31 +15,33 @@ export function Millennium() {
       <p className="mt-5 max-w-3xl text-lg leading-8 text-mist"><strong>Account hypothesis.</strong> {millennium.thesis}</p>
       <p className="mt-4 max-w-3xl leading-7 text-muted">{millennium.firstAsk}</p>
       <nav aria-label="Account plan sections" className="mt-6 flex flex-wrap gap-4 text-sm underline">
-        <a href="#evaluation">90-day plan</a><a href="#scorecard">Scorecard</a><a href="#stakeholders">Org chart</a>
+        <a href="#evaluation">90-day plan</a><a href="#scorecard">Scorecard</a><a href="#stakeholders">Stakeholder map</a>
       </nav>
       <section className="mt-8 card p-5">
         <h2 className="text-lg font-bold">Hypothesis / pre-discovery</h2>
         <p className="mt-2 text-muted"><strong>Next commitment:</strong> a named repository owner and one recurring backlog category. <strong>Biggest risk:</strong> no meaningful gap versus the incumbent within Millennium’s approved controls and cost ceiling.</p>
       </section>
-      {stakeholders && (
-        <section id="stakeholders" className="mt-12 scroll-mt-6 border-t border-line pt-8">
-          <h2 className="mb-4 text-2xl font-bold uppercase">{stakeholders.title}</h2>
-          <StakeholderChart rows={stakeholders.rows} />
-        </section>
-      )}
+      <StakeholderMap />
       <section className="mt-12">
-        <h2 className="text-2xl font-bold uppercase">Three routes into the account</h2>
-        <p className="mt-3 text-muted">First, confirm account ownership and existing Cursor or Grok Build activity internally. Use direct outbound to the relevant lead, or request a warm introduction where an internal teammate has a real relationship.</p>
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
-          {millennium.routes.map(([title, angle, ask, fallback]) => (
-            <article key={title} className="card p-4 text-sm leading-6">
-              <h3 className="font-bold"><a className="underline" href={`#${title.split(" / ")[1].toLowerCase().replaceAll(" ", "-")}`}>{title}</a></h3>
-              <p className="mt-2 text-muted">{angle}</p>
-              <p className="mt-2"><strong>Ask.</strong> {ask}</p>
-              <p className="mt-2 text-muted"><strong>Fallback.</strong> {fallback}</p>
-            </article>
-          ))}
+        <h2 className="text-2xl font-bold">How I’d open the account</h2>
+        <p className="mt-3 text-muted">First, confirm account ownership and any existing Cursor or Grok Build activity internally. Use a warm introduction where possible or reach out directly. Open both threads in parallel.</p>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          <article className="card p-4 text-sm leading-6">
+            <h3 className="font-bold">AI discovery / <a className="focus-ring underline" href="#gideon-mann">Gideon Mann</a></h3>
+            <p className="mt-2 text-muted">Millennium’s AI Lab gives me a reason to start the conversation. I’d ask Gideon where existing coding agents still leave engineers with repetitive work or heavy review.</p>
+            <p className="mt-2"><strong>Ask.</strong> Request time to identify a workflow worth benchmarking and an introduction to someone who can help design the evaluation.</p>
+            <p className="mt-2 text-muted"><strong>Fallback.</strong> If Gideon can’t sponsor discovery, ask who owns coding-agent evaluations and take that referral into the engineering thread.</p>
+          </article>
+          <article className="card p-4 text-sm leading-6">
+            <h3 className="font-bold">Engineering discovery / <a className="focus-ring underline" href="#sanket-kumar">Sanket Kumar</a></h3>
+            <p className="mt-2 text-muted">Shared Services Technology is part of Sanket’s published remit by title. I’d ask him whether there’s a shared engineering team with recurring work we could benchmark against its current Claude Code workflow. <a className="focus-ring underline" href="https://www.mlp.com/people/leadership/sanket-kumar/" target="_blank" rel="noreferrer">Millennium bio</a></p>
+            <p className="mt-2"><strong>Ask.</strong> Request one team, one repository owner, and one recurring backlog task suitable for a comparison.</p>
+            <p className="mt-2 text-muted"><strong>Fallback.</strong> If a team can’t commit to a pilot yet, ask for a walkthrough of a recent representative change to understand where engineers and reviewers spend their time.</p>
+          </article>
         </div>
+        <h3 className="mt-5 font-semibold">First milestone</h3>
+        <p className="mt-2 text-muted">A named repository owner and one recurring engineering task worth benchmarking against Claude Code.</p>
+        <a className="focus-ring mt-3 inline-block text-sm leading-6 underline" href="#pilot-decision">As the workflow takes shape, bring in Rob Newton for a deployment feasibility review. If deployment feasibility is already blocking discovery, bring him in earlier.</a>
       </section>
       <section id="evaluation" className="mt-12 scroll-mt-6">
         <h2 className="text-2xl font-bold uppercase">Proposed 90-day evaluation</h2>
