@@ -76,10 +76,8 @@ export function Millennium() {
       </section>
       <section id="evaluation" className="mt-12 scroll-mt-6">
         <h2 className="text-2xl font-bold uppercase">Proposed 90-day evaluation</h2>
-        <p className="mt-3 leading-7 text-muted">The AE owns qualification, stakeholders, commercial decisions, and forecast. Field Engineering owns the technical evaluation and partners on security and deployment.</p>
-        <p className="mt-2 text-sm"><a className="underline" href="https://job-boards.greenhouse.io/spacex/jobs/8965817002">Financial Services Field Engineer</a> · <a className="underline" href="https://job-boards.greenhouse.io/spacex/jobs/8961585002">Strategic Enterprise AE</a></p>
         <ol className="mt-5 space-y-3">
-          {millennium.swimlane.map(([period, engineering, security, commercial, gate]) => (
+          {millennium.swimlane.map(([period, engineering, security, commercial, milestone]) => (
             <li key={period} className="card p-4 sm:p-5">
               <h3 className="font-bold">{period}</h3>
               <div className="mt-3 grid gap-3 md:grid-cols-3">
@@ -87,11 +85,10 @@ export function Millennium() {
                   <div key={track} className="border-t border-line pt-2 text-sm leading-6"><strong>{track}</strong><p className="text-muted">{copy}</p></div>
                 ))}
               </div>
-              <p className="mt-3 border-t border-line pt-2 text-sm"><strong>Gate.</strong> {gate}</p>
+              <p className="mt-3 border-t border-line pt-2 text-sm"><strong>Milestone.</strong> {milestone}</p>
             </li>
           ))}
         </ol>
-        <p className="mt-4 border-l-2 border-line pl-4 text-muted"><strong>Synthetic demo path.</strong> If vendor approval slips, Field Engineering demonstrates the workflow in a synthetic repository. The AE moves the customer pilot and readout dates. Customer repository access waits for approval.</p>
       </section>
       <section id="scorecard" className="mt-12 scroll-mt-6">
         <h2 className="text-2xl font-bold uppercase">Workflow and scorecard</h2>

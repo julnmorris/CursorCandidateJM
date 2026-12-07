@@ -205,14 +205,18 @@ function Intro({ onPlan }: { onPlan: () => void }) {
       <div className="max-w-5xl">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <div className="flex items-center gap-4 sm:gap-7">
-            <Image src="/julian-morris.jpg" alt="Julian Morris, CFA" width={160} height={200} className="aspect-[4/5] h-auto w-20 shrink-0 rounded object-cover object-top sm:w-32" />
+            <Image src="/jm-headshot.png" alt="Julian Morris, CFA" width={1024} height={1536} sizes="(min-width: 640px) 128px, 80px" className="aspect-[4/5] w-20 shrink-0 rounded object-cover object-top sm:w-32" />
             <div className="min-w-0">
               <p className="eyebrow">{dealroom.intro.eyebrow}</p>
               <h1 className="briefing-title mt-2">{dealroom.intro.headline}</h1>
               <p className="mt-2 text-sm text-mist sm:text-xl">Enterprise sales across financial services and AI</p>
             </div>
           </div>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">I&apos;ve spent 15+ years selling financial data, analytics, and enterprise software. At TRG Screen, I sold to hedge funds and other investment firms, generated more than $3M in self-sourced pipeline in six months, and finished 2025 at 172% of quota. At Tetrix, I work with institutional investors on applying AI to private-markets workflows.</p>
+          <div className="mt-5 max-w-3xl space-y-4 text-lg leading-8 text-muted">
+            <p>Julian Morris has spent <strong className="text-mist">15+ years</strong> selling financial data, analytics, and enterprise software. He has lived and worked across Europe, the Middle East, and the United States. He began his career in London before moving to Dubai with Bloomberg, where he worked with investment professionals and earned his CFA charter in his mid-twenties.</p>
+            <p>After moving to the United States, Julian continued working with investment firms. At TRG Screen, he sold to hedge funds and other institutional investors, generating <strong className="text-mist">$3M+ in self-sourced pipeline across 27 opportunities in six months</strong> and maintaining <strong className="text-mist">4× or higher pipeline coverage</strong>. He finished 2025 at <strong className="text-mist">172% of his $1M quota</strong>.</p>
+            <p>Julian now focuses on new business at Tetrix, helping institutional investors apply AI to private-markets workflows. He lives in the Boston area with his family.</p>
+          </div>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {[
               ["172% of $1M quota", "TRG Screen, 2025"],
