@@ -9,9 +9,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#08090b",
-        graphite: "#14171b",
-        panel: "#1c2025",
+        ink: "#101115",
+        graphite: "#191b21",
+        panel: "#22242b",
         mist: "#edecec",
         muted: "#aeb5be",
         line: "rgba(237, 236, 236, 0.16)",
@@ -24,8 +24,8 @@ const config: Config = {
         card: "0 18px 50px rgba(0, 0, 0, 0.22)"
       },
       fontFamily: {
-        sans: ["var(--font-cursor)", "system-ui", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
-        mono: ["var(--font-cursor)", "system-ui", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"]
+        sans: ["var(--font-briefing)", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "monospace"]
       }
     }
   },
